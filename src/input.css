@@ -991,7 +991,7 @@
    Running Separator (Marquee Teks Motto & Brand TEFA)
    ========================================================================== */
 .running-separator {
-  @apply block w-full bg-primary py-3 sm:py-3.5 overflow-hidden whitespace-nowrap relative z-40;
+  @apply block w-full bg-primary py-10 sm:py-6 overflow-hidden whitespace-nowrap relative z-40;
 }
 
 .running-marquee-track {
