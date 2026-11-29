@@ -518,6 +518,15 @@
   transform: translateX(var(--slide-distance, 210px));
 }
 
+.btn-slider.is-success {
+  background-color: #16a34a !important;
+  box-shadow: 0 8px 25px rgba(22, 163, 74, 0.45) !important;
+}
+
+.btn-slider.is-success .circle {
+  color: #16a34a !important;
+}
+
 .btn-slider-action {
   @apply w-[250px] h-[52px] p-1;
   box-shadow: 0 8px 20px rgba(211, 49, 49, 0.3);
