@@ -2100,7 +2100,7 @@
   overflow: hidden;
   aspect-ratio: 0.68;
   border-radius: 12px;
-  background: #d33131;
+  background: #e6ebef;
   box-shadow: 0 5px 16px rgba(34, 34, 34, 0.12);
 }
 
@@ -2110,6 +2110,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  background: #e6ebef;
 }
 
 .about-person-photo[hidden],
@@ -2121,12 +2122,19 @@
   display: grid;
   width: 100%;
   height: 100%;
-  padding: 16px;
+  padding: 0;
   place-items: center;
-  background: linear-gradient(145deg, #d33131, #a92323);
+  background: #e6ebef;
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.85rem;
   text-align: center;
+}
+
+.about-person-avatar-default {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .about-person-caption {
@@ -3012,6 +3020,33 @@
 
 .form-submit-btn {
   @apply !w-[170px] !h-[48px];
+}
+
+.faq-form-status {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 6px;
+  transition: all 0.25s ease;
+}
+
+.faq-form-status.is-loading {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.faq-form-status.is-success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.faq-form-status.is-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
 }
 
 @media (max-width: 1024px) {
@@ -4740,20 +4775,24 @@ body:has(.app) {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.gallery figure:nth-child(4n + 1) {
-  grid-column: span 7;
+.gallery figure:nth-child(4n + 1),
+.gallery figure.gallery-span-7 {
+  grid-column: span 7 !important;
 }
 
-.gallery figure:nth-child(4n + 2) {
-  grid-column: span 13;
+.gallery figure:nth-child(4n + 2),
+.gallery figure.gallery-span-13 {
+  grid-column: span 13 !important;
 }
 
-.gallery figure:nth-child(4n + 3) {
-  grid-column: span 12;
+.gallery figure:nth-child(4n + 3),
+.gallery figure.gallery-span-12 {
+  grid-column: span 12 !important;
 }
 
-.gallery figure:nth-child(4n + 4) {
-  grid-column: span 8;
+.gallery figure:nth-child(4n + 4),
+.gallery figure.gallery-span-8 {
+  grid-column: span 8 !important;
 }
 
 .gallery figure:hover {
@@ -5066,11 +5105,16 @@ body:has(.app) {
 /* ---------- Responsive Media Queries ---------- */
 @media (max-width: 700px) {
   .gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
-  .gallery figure:nth-child(n) {
-    grid-column: auto;
+  .gallery figure,
+  .gallery figure:nth-child(n),
+  .gallery figure.gallery-span-7,
+  .gallery figure.gallery-span-13,
+  .gallery figure.gallery-span-12,
+  .gallery figure.gallery-span-8 {
+    grid-column: 1 / -1 !important;
   }
 
   .gallery figcaption {
