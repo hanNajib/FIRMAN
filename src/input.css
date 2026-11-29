@@ -373,6 +373,10 @@
   @apply flex flex-col gap-1.5 py-5 overflow-y-auto flex-1 min-h-0;
 }
 
+.mobile-nav-links > li {
+  @apply shrink-0;
+}
+
 .mobile-nav-link {
   @apply flex items-center justify-between py-3.5 px-4 rounded-xl text-[14px] font-semibold text-[#2c2c2c] no-underline transition-all duration-200 hover:bg-primary/10 hover:text-primary active:scale-[0.98];
 }
@@ -387,7 +391,7 @@
 
 /* Mobile Nav Accordion / Submenu */
 .mobile-nav-item-dropdown {
-  @apply flex flex-col rounded-xl overflow-hidden;
+  @apply flex flex-col rounded-xl shrink-0;
 }
 
 .mobile-nav-dropdown-toggle {
@@ -7474,15 +7478,21 @@ dialog .summary .total b {
   .hero,
   .berita-hero,
   .galeri-hero,
-  .produk-hero {
+  .produk-hero,
+  .about-hero,
+  .production-hero,
+  .alat-hero {
     min-height: auto !important;
     height: auto !important;
   }
 
   .berita-hero,
   .galeri-hero,
-  .produk-hero {
-    padding: 104px 20px 84px !important;
+  .produk-hero,
+  .about-hero,
+  .production-hero,
+  .alat-hero {
+    padding: 104px 20px 64px !important;
   }
 
   .sheet {
